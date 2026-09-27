@@ -239,6 +239,9 @@ python remote_check.py
 ```
 git init
 ```
+```
+git branch -M main
+```
 
 ## 5-2. 작성자 설정: 커밋에 남길 이름표
 ```
@@ -247,6 +250,40 @@ git config user.name "본인 이름"
 ```
 git config user.email "본인 이메일"
 ```
+<img width="1200" alt="스크린샷 2026-09-27 001233" src="https://github.com/user-attachments/assets/ccc2babb-5e78-4b58-aebc-a966ae0b6004" />
+
+
+## 5-3. 원격 저장소 origin 연결
+```
+cd ~/projects/week02
+```
+```
+git remote add origin https://github.com/본인계정/week02.git
+```
+```
+git remote -v
+```
+<img width="1200" alt="스크린샷 2026-09-27 001723" src="https://github.com/user-attachments/assets/64f38129-d32a-4988-bdf5-743bb1ebb338" />
+
+## 5-4. 브라우저를 이용한 GitHub 인증
+```
+sudo apt install gh
+```
+```
+gh auth login
+```
+```
+gh auth status
+```
+<img width="1200" alt="스크린샷 2026-09-27 002219" src="https://github.com/user-attachments/assets/891becaf-27d6-492e-a9b8-a23c0c0e7653" />
+
+### 문항
+단계 | 내용
+-- | --
+1 | Pi에서 로그인 절차 시작
+2 | GitHub.com → HTTPS 선택 → Git 인증 연동 Yes → 웹 브라우저 로그인 선택
+3 | 터미널에 표시된 **코드(Code)**를 노트북 브라우저에 입력
+4 | 권한 확인 후 승인
 
 
 
