@@ -308,7 +308,3 @@ git rev-parse HEAD
 ```
 git ls-remote origin refs/heads/main
 ```
-
-## 5-7. 결과
-
-<img width="1200" alt="스크린샷 2026-09-27 005100" src="https://github.com/user-attachments/assets/b2b9c0cc-2085-4ac5-a74e-05e6b3849240" />
