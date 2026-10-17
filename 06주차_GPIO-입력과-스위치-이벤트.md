@@ -11,6 +11,7 @@
 ## 4핀 푸시버튼 구조
 <img width="1200" alt="image" src="https://github.com/user-attachments/assets/c41b3e6a-1ba2-4072-b786-f0002f12d496" />
 
+---
 # 0. 준비
 ## 0-1. 준비물
 - Raspberry Pi 4
