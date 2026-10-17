@@ -1,5 +1,16 @@
 # GPIO 입력과 스위치 이벤트
 
+## 엑티브 로우를 쓰는 이유
+입력 핀에는 기본 상태가 꼭 필요합니다.<br>
+그 기본값을 HIGH로 두고(풀업) 버튼으로 GND에 연결해 LOW로 만드는 방식이 배선이 쉽고, 안전하고, 업계 표준이라서 씁니다.<br>
+거꾸로 읽히는 불편은 gpiozero가 대신 처리해 줍니다.
+
+## 버튼 입력의 흐름
+<img width="1200" alt="image" src="https://github.com/user-attachments/assets/2839a020-a6b1-4ea2-a835-f0ce33f3bcb4" />
+
+## 4핀 푸시버튼 구조
+<img width="1200" alt="image" src="https://github.com/user-attachments/assets/c41b3e6a-1ba2-4072-b786-f0002f12d496" />
+
 # 0. 준비
 ## 0-1. 준비물
 - Raspberry Pi 4
