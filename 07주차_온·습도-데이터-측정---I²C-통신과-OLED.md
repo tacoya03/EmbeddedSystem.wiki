@@ -1,4 +1,4 @@
-# 온·습도 데이터 측정
+# [1] 온·습도 데이터 측정
 
 ## 센서 데이터의 흐름
 <img width="1200" alt="스크린샷 2026-10-23 220153" src="https://github.com/user-attachments/assets/bc9b1556-c065-4ac6-9c88-ddc8107f38ec" />
@@ -111,7 +111,7 @@ except ValueError as error:              # None 또는 범위 검사 실패
 
 
 ---
-# I²C 통신과 OLED
+# [2] I²C 통신과 OLED
 
 
 
