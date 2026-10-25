@@ -1,8 +1,23 @@
 # [2] I²C 통신과 OLED
 
+# 0. 준비
+## 0-1. 준비
+| 준비물 | 비고 |
+|--------|------|
+| Raspberry Pi | I²C 활성화 (`sudo raspi-config` → Interface Options → I2C → Enable) · `sudo apt install i2c-tools` (p.14) |
+| SSD1306 I²C OLED | 0.96인치 128×64 (p.12 · p.19) — 핀 VCC · GND · SCL · SDA (p.12) |
+| DHT22 | ① 실습의 온·습도 센서 — DATA는 GPIO17 (p.26) |
+| 점퍼선 | 7개 (OLED 4 + DHT22 3) — 모듈 핀이 수(M) 핀이면 Pi 직접 연결은 암-암(F-F), 브레드보드 경유는 암-수(F-M) |
+| OLED 라이브러리 | `adafruit-blinka` · `adafruit-circuitpython-ssd1306` · `pillow` (p.21) — ①(5주차) 가상환경을 이어서 사용 가능, 새 가상환경이면 DHT 라이브러리도 설치 (p.21 노트) |
+| `font5x8.bin` | `text()`용 기본 글꼴 — 실행 폴더에 준비 (p.21) · https://github.com/adafruit/Adafruit_CircuitPython_framebuf/blob/main/examples/font5x8.bin |
+
+## 0-2. 회로 연결
+<img width="1200" alt="스크린샷 2026-10-26 003624" src="https://github.com/user-attachments/assets/7aa950c7-67e9-411d-a9b6-ee6b906bc8a5" />
+
+
+## 0-3. 연결 사진
 
 ---
-# 실습
 
 ## I²C활성화와 도구 설치
 > 운영체제에서 I²C를 활성화하고 도구를 설치합니다.
