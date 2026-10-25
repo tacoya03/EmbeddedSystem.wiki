@@ -1,5 +1,35 @@
 # [2] I²C 통신과 OLED
 
+# I²C 공유 버스
+> I²C는 두 신호선을 여러 장치가 공유
+<img width="1200" alt="image" src="https://github.com/user-attachments/assets/de3249fa-dba4-41c3-8b59-2e6f0a10aa05" />
+
+---
+# UART · I2C · SPI 비교
+> 장치 특성에 따라 통신 방식을 선택합니다.
+
+| 방식 | 신호선 | 특징 | 대표 장치 |
+|------|--------|------|-----------|
+| **UART** | TX · RX | 두 장치 간 비동기 통신 | GPS · 시리얼 콘솔 |
+| **I²C** | SDA · SCL | 주소로 여러 장치 구분 | 센서 · RTC · OLED |
+| **SPI** | MOSI · MISO · SCLK · CS | 빠르지만 신호선이 많음 | 고속 ADC · LCD |
+
+---
+# 신호 타이밍
+> SCL이 HIGH일 때 SDA 데이터는 안정되어야 합니다.
+<img width="1200" alt="image" src="https://github.com/user-attachments/assets/882a64d8-7749-4c3f-90b6-358c47ed9b47" />
+
+---
+# 풀업 저항과 Open-drain
+> 풀업 저항이 SDA와 SCL의 기본 HIGH를 만듭니다.
+
+| 항목 | 내용 |
+|------|------|
+| **Open-drain 동작** | 장치는 주로 선을 LOW로 당겨 통신합니다 |
+| **기본 HIGH** | 아무 장치도 LOW로 당기지 않으면 풀업 저항이 HIGH를 만듭니다 |
+| **모듈 확인** | OLED 모듈에 풀업 저항이 포함되었는지 회로와 데이터시트를 확인합니다 |
+
+---
 # 0. 준비
 ## 0-1. 준비
 | 준비물 | 비고 |
