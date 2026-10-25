@@ -22,7 +22,10 @@
 # 1. I²C활성화와 도구 설치
 > 운영체제에서 I²C를 활성화하고 도구를 설치합니다.
 
-## 1-1. sudo raspi-config (Raspberry Pi 설정 도구 실행)
+## 1-1. Raspberry Pi 설정 도구 실행
+```
+sudo raspi-config
+```
 <img width="1200" alt="스크린샷 2026-10-25 234328" src="https://github.com/user-attachments/assets/87aeb1d8-7af0-44f5-b29c-45150420c170" />
 
 ## 1-2. Interface Options → I2C
@@ -31,10 +34,25 @@
 ## 1-3. Enable
 <img width="1200" alt="스크린샷 2026-10-25 234354" src="https://github.com/user-attachments/assets/58659ae4-d839-4d5c-85dc-af0f46b2d964" />
 
-## 1-4. sudo apt update (패키지 목록 갱신)
-## 1-5. sudo apt install i2c-tools (I²C 탐색 도구 설치)
-## 1-6. ls /dev/i2c-* (운영체제가 제공하는 I²C 버스 확인)
-## 1-7. i2cdetect -y 1 (I²C 버스 1 탐색, -y는 확인 질문 생략. 표시된 주소를 OLED 초기화에 사용)
+## 1-4. 패키지 목록 갱신
+```
+sudo apt update 
+```
+
+## 1-5. I²C 탐색 도구 설치
+```
+sudo apt install i2c-tools
+```
+
+## 1-6. 운영체제가 제공하는 I²C 버스 확인
+```
+ls /dev/i2c-*
+```
+
+## 1-7. I²C 버스 1 탐색, -y는 확인 질문 생략. 표시된 주소를 OLED 초기화에 사용
+```
+i2cdetect -y 1
+```
 <img width="1200" alt="스크린샷 2026-10-25 235145" src="https://github.com/user-attachments/assets/dd5db043-2849-4aa9-ade0-00d1c796c7d3" />
 
 # 2. OLED 라이브러리 설치
@@ -66,6 +84,10 @@ display.fill(0)                 # 메모리의 모든 픽셀을 0으로 지움
 display.show()                  # 버퍼 내용을 실제 OLED로 전송
 ```
 
+## 실습
+<img width="1200" alt="3" src="https://github.com/user-attachments/assets/9f8c18be-ee88-4e58-8b66-b0c422bb96c4" />
+
+
 ---
 # 4. 문자 출력
 > 문자를 그린 뒤 show()로 실제 화면에 반영합니다.
@@ -86,6 +108,10 @@ display.text("I2C OLED",       0, 16, 1)         # 둘째 줄: y=16
 display.text("Hello!",         0, 32, 1)         # 셋째 줄: y=32
 display.show()                                   # 세 줄을 그린 버퍼를 한 번에 전송
 ```
+
+## 실습
+<img width="1200" alt="4" src="https://github.com/user-attachments/assets/71265d34-64a7-4906-b0a9-3ba620d3d602" />
+
 
 ---
 # 5. 측정값 표시 — 항목명과 단위
@@ -110,6 +136,10 @@ display.text(f"{humidity:.1f} %RH", 0, 50, 1)         # 습도와 단위
 display.show()                                        # 완성한 화면 전송
 ```
 
+## 실습
+<img width="1200" alt="5" src="https://github.com/user-attachments/assets/a157fe71-fccb-4652-b0d4-274b0a202442" />
+
+
 ---
 # 6. 통합 코드 — 초기화 / 측정 · 검증 · 표시 반복
 > 센서와 OLED를 각각 초기화합니다.
@@ -130,7 +160,6 @@ display = adafruit_ssd1306.SSD1306_I2C( # OLED 출력 객체
     128, 64, i2c, addr=0x3C             # 실제 해상도·주소와 일치
 )
 # 다음 장의 반복 코드를 같은 파일에서 이 아래에 연결
-
 
 # 2번
 try:                                            # 바깥 try: 반복 종료 시 finally로 이동
@@ -155,3 +184,6 @@ finally:                                        # Ctrl+C 등으로 반복 종료
     display.fill(0); display.show(); sensor.exit()   # 화면 지우기·센서 정리
 ```
 
+## 실습
+### ⚠️점퍼 케이블 수량 부족으로, DHT22 연결 못해 실습 보류⚠️
+<img width="1200" alt="6" src="https://github.com/user-attachments/assets/0f92887e-1faa-41a0-9c2d-b1b0b15410e9" />
