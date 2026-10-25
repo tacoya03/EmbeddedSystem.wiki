@@ -74,7 +74,14 @@ display.show()                  # 버퍼 내용을 실제 OLED로 전송
 ## 코드 - oled_text.py
 ```
 # 먼저 I²C와 display를 초기화하고 글꼴 파일을 준비
-display.fill(0)                                  # 이전 화면의 픽셀을 버퍼에서 지움
+import board                    # 보드의 SCL·SDA 핀 이름
+import busio                    # I²C 버스 인터페이스
+import adafruit_ssd1306         # OLED 드라이버
+i2c = busio.I2C(board.SCL, board.SDA)        # 클록·데이터 핀 연결
+display = adafruit_ssd1306.SSD1306_I2C(      # OLED 객체 생성
+    128, 64, i2c, addr=0x3C                  # 가로·세로 픽셀 수, 버스, 주소
+)
+display.fill(0)                                 # 이전 화면의 픽셀을 버퍼에서 지움
 display.text("Embedded System", 0, 0, 1)         # 첫 줄: 좌상단
 display.text("I2C OLED",       0, 16, 1)         # 둘째 줄: y=16
 display.text("Hello!",         0, 32, 1)         # 셋째 줄: y=32
@@ -87,6 +94,13 @@ display.show()                                   # 세 줄을 그린 버퍼를 �
 
 ## 코드 - oled_values.py
 ```
+import board                    # 보드의 SCL·SDA 핀 이름
+import busio                    # I²C 버스 인터페이스
+import adafruit_ssd1306         # OLED 드라이버
+i2c = busio.I2C(board.SCL, board.SDA)        # 클록·데이터 핀 연결
+display = adafruit_ssd1306.SSD1306_I2C(      # OLED 객체 생성
+    128, 64, i2c, addr=0x3C                  # 가로·세로 픽셀 수, 버스, 주소
+)
 temperature = 25.4    # 화면 배치를 시험할 가상 온도
 humidity = 61.2       # 화면 배치를 시험할 가상 습도
 display.fill(0)                                       # 이전 화면 지우기
@@ -98,8 +112,9 @@ display.show()                                        # 완성한 화면 전송
 ```
 
 ---
-# 4. 통합 코드 1 — 초기화
+# 4. 통합 코드 — 초기화 / 측정 · 검증 · 표시 반복
 > 센서와 OLED를 각각 초기화합니다.
+> 측정·검증·표시를 반복하고 오류도 화면에 남깁니다.
 
 ## 코드 - oled_dht.py
 ```
@@ -116,14 +131,9 @@ display = adafruit_ssd1306.SSD1306_I2C( # OLED 출력 객체
     128, 64, i2c, addr=0x3C             # 실제 해상도·주소와 일치
 )
 # 다음 장의 반복 코드를 같은 파일에서 이 아래에 연결
-```
 
----
-# 5. 통합 코드 2 — 측정 · 검증 · 표시 반복
-> 측정·검증·표시를 반복하고 오류도 화면에 남깁니다.
 
-## 코드 - oled_dht.py
-```
+# 2번
 try:                                            # 바깥 try: 반복 종료 시 finally로 이동
     while True:                                 # 측정·검증·표시 반복
         try:                                    # 안쪽 try: 한 회차의 오류 처리
@@ -145,3 +155,4 @@ try:                                            # 바깥 try: 반복 종료 시 
 finally:                                        # Ctrl+C 등으로 반복 종료 시 실행
     display.fill(0); display.show(); sensor.exit()   # 화면 지우기·센서 정리
 ```
+
