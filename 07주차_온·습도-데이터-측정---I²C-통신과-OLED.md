@@ -30,13 +30,13 @@
 
 ## 코드
 ```
-# $는 터미널 프롬프트 표시이므로 입력하지 않음
+$ cd ~/embedded/week07                      # 실습 폴더로 이동 (추가)
 $ python3 -m venv .venv                     # 실습용 가상환경 생성
 $ source .venv/bin/activate                 # 현재 터미널에서 활성화
 $ pip install adafruit-circuitpython-dht    # DHT 드라이버 설치
 
 # GPIO 의존성 오류 시, OS에 맞는 패키지 이름을 확인
-$ sudo apt install libgpiod2                # 시스템 GPIO 라이브러리 설치
+$ sudo apt install libgpiod3                # 시스템 GPIO 라이브러리 설치 (trixie: libgpiod2 → libgpiod3)
 ```
 
 ## 실습
