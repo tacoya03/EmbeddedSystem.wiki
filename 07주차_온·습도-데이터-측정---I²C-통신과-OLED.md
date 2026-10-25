@@ -72,7 +72,11 @@ sensor.exit()                       # 정상 실행 경로의 센서 자원 정�
 ```
 import time                         # 측정 사이 대기
 from datetime import datetime       # 측정 시각 기록
-# sensor 초기화 후 실행하며, exit()는 반복 종료 뒤에 배치
+import board                        # 보드 핀 이름
+import adafruit_dht                 # DHT 센서 드라이버
+sensor = adafruit_dht.DHT22(        # 사용할 센서 모델 지정
+    board.D17, use_pulseio=False    # BCM 17번, 비트뱅 방식
+)
 for count in range(1, 11):                        # 1부터 10까지 총 10회
     temperature = sensor.temperature              # 온도 읽기
     humidity = sensor.humidity                    # 습도 읽기
