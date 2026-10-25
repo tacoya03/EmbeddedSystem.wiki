@@ -16,57 +16,41 @@
 
 
 ## 0-3. 연결 사진
+<img width="1200" alt="2" src="https://github.com/user-attachments/assets/4e282a53-87ba-4144-a433-5fe7d941e1f5" />
 
 ---
-
-## I²C활성화와 도구 설치
+# 1. I²C활성화와 도구 설치
 > 운영체제에서 I²C를 활성화하고 도구를 설치합니다.
 
-## 코드
-```
-$ sudo raspi-config          # Raspberry Pi 설정 도구 실행
+## 1-1. sudo raspi-config (Raspberry Pi 설정 도구 실행)
+<img width="1200" alt="스크린샷 2026-10-25 234328" src="https://github.com/user-attachments/assets/87aeb1d8-7af0-44f5-b29c-45150420c170" />
 
-# 아래 세 줄은 터미널 명령이 아니라 메뉴 선택 순서
-Interface Options
-  → I2C
-  → Enable
+## 1-2. Interface Options → I2C
+<img width="1200" alt="스크린샷 2026-10-25 234346" src="https://github.com/user-attachments/assets/821c87ef-72df-4e54-ba1f-8f81629cdad6" />
 
-$ sudo apt update            # 패키지 목록 갱신
-$ sudo apt install i2c-tools # I²C 탐색 도구 설치
-$ ls /dev/i2c-*              # 운영체제가 제공하는 I²C 버스 확인
-```
+## 1-3. Enable
+<img width="1200" alt="스크린샷 2026-10-25 234354" src="https://github.com/user-attachments/assets/58659ae4-d839-4d5c-85dc-af0f46b2d964" />
 
-## OLED 라이브러리 설치
+## 1-4. sudo apt update (패키지 목록 갱신)
+## 1-5. sudo apt install i2c-tools (I²C 탐색 도구 설치)
+## 1-6. ls /dev/i2c-* (운영체제가 제공하는 I²C 버스 확인)
+## 1-7. i2cdetect -y 1 (I²C 버스 1 탐색, -y는 확인 질문 생략. 표시된 주소를 OLED 초기화에 사용)
+<img width="1200" alt="스크린샷 2026-10-25 235145" src="https://github.com/user-attachments/assets/dd5db043-2849-4aa9-ade0-00d1c796c7d3" />
+
+# 2. OLED 라이브러리 설치
 > 가상환경에 OLED 라이브러리를 설치합니다.
 
 ```
-# $는 프롬프트 표시이며 명령에 포함하지 않음
-$ python3 -m venv .venv                          # 실습용 가상환경 생성
-$ source .venv/bin/activate                      # 현재 터미널에서 활성화
-$ pip install adafruit-blinka                    # Raspberry Pi용 API 계층
-$ pip install adafruit-circuitpython-ssd1306     # OLED 드라이버
-$ pip install pillow                             # 이미지·글꼴 처리를 위한 확장 도구
+sudo apt install -y swig python3-dev liblgpio-dev
+python3 -m venv .venv
+source .venv/bin/activate
+pip install adafruit-blinka
+pip install adafruit-circuitpython-ssd1306
+pip install pillow
 ```
 
-# 0. 준비
-## 0-1. 준비
-| 준비물 | 비고 |
-|--------|------|
-| Raspberry Pi | I²C 활성화 (`sudo raspi-config` → Interface Options → I2C → Enable) · `sudo apt install i2c-tools` |
-| SSD1306 I²C OLED | 0.96인치 128×64 — 핀 VCC · GND · SCL · SDA |
-| DHT22 | ① 실습의 온·습도 센서 — DATA는 GPIO17 |
-| 점퍼선 | 7개 (OLED 4 + DHT22 3) — 모듈 핀이 수(M) 핀이면 Pi 직접 연결은 암-암(F-F), 브레드보드 경유는 암-수(F-M) |
-| OLED 라이브러리 | `adafruit-blinka` · `adafruit-circuitpython-ssd1306` · `pillow` — ①(5주차) 가상환경을 이어서 사용 가능, 새 가상환경이면 DHT 라이브러리도 설치 |
-| `font5x8.bin` | `text()`용 기본 글꼴 — 실행 폴더에 준비 · https://github.com/adafruit/Adafruit_CircuitPython_framebuf/blob/main/examples/font5x8.bin |
-
-## 0-2. 회로 연결
-
-
-## 0-3. 연결 사진
-
-
 ---
-# 1. I²C 버스와 OLED 초기화
+# 3. I²C 버스와 OLED 초기화
 > I²C 버스와 OLED 객체를 초기화합니다
 
 ## 코드 - oled_init.py
@@ -83,7 +67,7 @@ display.show()                  # 버퍼 내용을 실제 OLED로 전송
 ```
 
 ---
-# 2. 문자 출력
+# 4. 문자 출력
 > 문자를 그린 뒤 show()로 실제 화면에 반영합니다.
 
 ## 코드 - oled_text.py
@@ -104,7 +88,7 @@ display.show()                                   # 세 줄을 그린 버퍼를 �
 ```
 
 ---
-# 3. 측정값 표시 — 항목명과 단위
+# 5. 측정값 표시 — 항목명과 단위
 > 측정값은 항목명과 단위를 함께 표시합니다.
 
 ## 코드 - oled_values.py
@@ -127,7 +111,7 @@ display.show()                                        # 완성한 화면 전송
 ```
 
 ---
-# 4. 통합 코드 — 초기화 / 측정 · 검증 · 표시 반복
+# 6. 통합 코드 — 초기화 / 측정 · 검증 · 표시 반복
 > 센서와 OLED를 각각 초기화합니다.
 > 측정·검증·표시를 반복하고 오류도 화면에 남깁니다.
 
