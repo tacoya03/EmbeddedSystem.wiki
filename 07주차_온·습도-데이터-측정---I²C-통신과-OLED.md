@@ -30,13 +30,15 @@
 
 ## 코드
 ```
-$ cd ~/embedded/week07                      # 실습 폴더로 이동 (추가)
+$ sudo apt install -y swig python3-dev liblgpio-dev   # lgpio 빌드에 필요한 시스템 패키지 설치
+
+$ cd ~/embedded/week07                      # 실습 폴더로 이동
 $ python3 -m venv .venv                     # 실습용 가상환경 생성
 $ source .venv/bin/activate                 # 현재 터미널에서 활성화
-$ pip install adafruit-circuitpython-dht    # DHT 드라이버 설치
+$ pip install adafruit-circuitpython-dht    # DHT 드라이버 설치 (의존성 자동 설치)
 
-# GPIO 의존성 오류 시, OS에 맞는 패키지 이름을 확인
-$ sudo apt install libgpiod3                # 시스템 GPIO 라이브러리 설치 (trixie: libgpiod2 → libgpiod3)
+# 설치 확인: "import OK"가 출력되면 성공
+$ python -c "import board, adafruit_dht; print('import OK')"
 ```
 
 ## 실습
@@ -97,8 +99,13 @@ for count in range(1, 11):                        # 1부터 10까지 총 10회
 
 ## 코드 - dht_check.py
 ```
+import board
+import adafruit_dht
+
+sensor = adafruit_dht.DHT22(board.D17)    # 센서 종류(DHT11/DHT22)와 핀은 실제 배선에 맞게 수정
+
 success = failure = 0                    # 누적 집계 시 반복문 밖에서 초기화
-try:                                     # 한 번 측정하고 유효성 검사
+try:                                    # 한 번 측정하고 유효성 검사
     t = sensor.temperature               # 온도(℃)
     h = sensor.humidity                  # 상대습도(%RH)
     if t is None or h is None:           # 값이 없는지 먼저 검사
@@ -113,6 +120,8 @@ except RuntimeError as error:            # 센서 읽기 오류 처리
 except ValueError as error:              # None 또는 범위 검사 실패
     failure += 1
     print(f"제외 | {error}")              # 정상 값으로 사용하지 않음
+
+sensor.exit()                            # 센서 백그라운드 프로세스 정리
 ```
 
 ## 실습
