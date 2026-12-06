@@ -14,6 +14,7 @@
 | **02** | 원격 개발 환경 구축 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/02%EC%A3%BC%EC%B0%A8_%EC%9B%90%EA%B2%A9-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD) |
 | **03** | Raspberry Pi 4 연결 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/03%EC%A3%BC%EC%B0%A8_Raspberry-Pi-4-%EC%97%B0%EA%B2%B0) |
 | **04** | GPIO 출력 및 LED 제어 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/04%EC%A3%BC%EC%B0%A8_GPIO-%EC%B6%9C%EB%A0%A5%EA%B3%BC-LED-%EC%A0%9C%EC%96%B4) |
+| **05** | 휴강 (대체공휴일) | - |
 | **06** | GPIO 입력 및 스위치 이벤트 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/06%EC%A3%BC%EC%B0%A8_GPIO-%EC%9E%85%EB%A0%A5%EA%B3%BC-%EC%8A%A4%EC%9C%84%EC%B9%98-%EC%9D%B4%EB%B2%A4%ED%8A%B8) |
 | **07** | 온·습도 데이터 측정 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/07%E2%80%901%EC%A3%BC%EC%B0%A8_%EC%98%A8%C2%B7%EC%8A%B5%EB%8F%84-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%B8%A1%EC%A0%95) |
 | | I²C 통신 및 OLED 제어 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/07%E2%80%902%EC%A3%BC%EC%B0%A8_I%C2%B2C-%ED%86%B5%EC%8B%A0%EA%B3%BC-OLED) |
