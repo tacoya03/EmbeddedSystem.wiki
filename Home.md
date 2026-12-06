@@ -3,11 +3,11 @@
 
 ### 🔌 개발 보드 : Raspberry Pi
 ### 📝 실습 보고서 : GitHub Wiki
+<img width="1074" height="600" alt="image" src="https://github.com/user-attachments/assets/5f471b17-20a4-4ef8-b5cb-c1693240f1e2" />
 
 ---
 
 ## 📚 주차별 강의 및 실습 기록
-
 
 | 주차 | 작업 내용 | Wiki Link |
 |:---:|---|:---:|
@@ -26,6 +26,3 @@
 | **12** | Cat's Eyes 프로젝트 보고서 - 2 | [바로가기](URL) |
 | **13** | Cat's Eyes 프로젝트 보고서 - 3 | [바로가기](URL) |
 | | Cat's Eyes 프로젝트 진도 보고서 | [바로가기](URL) |
-
-
-<img width="1074" height="600" alt="image" src="https://github.com/user-attachments/assets/5f471b17-20a4-4ef8-b5cb-c1693240f1e2" />
