@@ -6,7 +6,7 @@
 
 ---
 
-## 요약
+## ✍️ 요약
 <img width="1200" alt="요약" src="https://github.com/user-attachments/assets/e1d134b6-dbb8-49b8-a18e-9904cef93da9" />
 
 ## 📊 1. 전체 진행도
