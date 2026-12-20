@@ -42,7 +42,9 @@ flowchart LR
 
 1. **아침에 집을 나섭니다.** 밥 시간은 8시와 6시로 정해 두었습니다. 그 시각이 되면 벽의 화면에 `밥 시간!`이 뜨고, 노란 LED가 0.5초마다 깜빡입니다. 밥을 준 뒤 스위치를 짧게 누르면 알림이 꺼집니다.
 
+[밥 시간 알림]
 
+https://github.com/user-attachments/assets/d30a11c5-6929-4eb5-b158-8d4a465210dd
 
 화면에는 `밥 시간!`과 `눌러서 확인`이 같이 나옵니다. 손가락이 스위치를 누르는 장면입니다.
 
@@ -50,9 +52,9 @@ flowchart LR
 3. **화장실을 씁니다.** 뚜껑 위나 입구에 보였다가 안으로 들어가 잠깐 안 보여도, 90초 안에 다시 보이면 같은 한 번으로 이어 붙입니다. 20초가 넘으면 화장실 1회입니다.
 4. **다섯 번이 되면 치울 때입니다.** 화면은 `화장실 청소`, LED는 다시 깜빡입니다. 치운 뒤 스위치를 누르면 그 시각이 청소 기록이 되고, 횟수는 0부터 다시 셉니다. 웹의 `청소까지`는 `5 - 지금까지 횟수`입니다.
 
-[화장실 청소 알림 영상](videos/화장실%20청소%20알림.mp4)
+[화장실 청소 알림]
 
-<video controls width="720" src="videos/화장실 청소 알림.mp4"></video>
+https://github.com/user-attachments/assets/d52f5168-7c04-4a4b-bc47-67b422376c9e
 
 문구만 밥 시간과 다릅니다. `화장실 청소`, `눌러서 확인`이 뜨고, 같은 스위치로 끕니다.
 
@@ -126,9 +128,9 @@ flowchart LR
 
 선반에 설치한 채로 스위치를 누르는 장면입니다. 화면은 `밥 시간!`, `눌러서 확인`이고, 오른쪽 레이저 통에 파란 불이 들어와 있습니다.
 
-[설치한 자리에서 알림을 끄는 영상](../doc/발표자료/KakaoTalk_20261215_082027664.mp4)
+[설치한 자리에서 알림을 끄는 영상]
 
-<video controls width="720" src="../doc/발표자료/KakaoTalk_20261215_082027664.mp4"></video>
+https://github.com/user-attachments/assets/c78600da-f761-48a9-91e6-38844be26ede
 
 ---
 
@@ -226,15 +228,15 @@ flowchart TD
 
 책상 위에서 점이 움직이는 장면입니다. 서보가 고개를 돌릴 때마다 빨간 점이 자리를 바꿉니다.
 
-[레이저 점이 책상 위를 이동](videos/레이저.mp4)
+[레이저 점이 책상 위를 이동]
 
-<video controls width="720" src="videos/레이저.mp4"></video>
+https://github.com/user-attachments/assets/c5c8612a-d0d1-44bd-83cf-d05d81f283dc
 
 같은 놀이를 거실 바닥에서 튼 장면입니다. 고양이가 점을 보고 있고, 앞쪽에는 강아지도 앉아 있습니다. 점은 바닥만 다닙니다.
 
-[거실 바닥에서 레이저 놀이](videos/레이저%20진행.mp4)
+[거실 바닥에서 레이저 놀이]
 
-<video controls width="720" src="videos/레이저 진행.mp4"></video>
+https://github.com/user-attachments/assets/b8f692a3-22f0-4a93-957b-98df2ad4ece9
 
 ---
 
