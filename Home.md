@@ -26,3 +26,5 @@
 | **12** | Cat's Eyes 프로젝트 보고서 - 2 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/12%EC%A3%BC%EC%B0%A8_Cat's-Eyes-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B3%B4%EA%B3%A0%EC%84%9C%E2%80%902) |
 | **13** | Cat's Eyes 프로젝트 보고서 - 3 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/13%EC%A3%BC%EC%B0%A8_Cat's-Eyes-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%B3%B4%EA%B3%A0%EC%84%9C%E2%80%903) |
 | | Cat's Eyes 프로젝트 진도 보고서 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/13%EC%A3%BC%EC%B0%A8_Cat's-Eyes-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%EB%8F%84-%EB%B3%B4%EA%B3%A0%EC%84%9C) |
+| | Cat's Eyes 프로젝트 최종 보고서 | [바로가기](https://github.com/tacoya03/EmbeddedSystem/wiki/Cat's-Eyes-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%B5%9C%EC%A2%85%EB%B3%B4%EA%B3%A0%EC%84%9C) |
+
